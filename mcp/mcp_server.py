@@ -32,7 +32,7 @@ else:
 
 
 SERVER_NAME = "zygisk-il2cpp-mcp"
-SERVER_VERSION = "2.9.3"
+SERVER_VERSION = "2.9.4"
 LATEST_PROTOCOL = "2025-11-25"
 SUPPORTED_PROTOCOLS = {
     "2024-11-05",
@@ -618,7 +618,7 @@ TOOLS.extend(
         {
             "name": "il2cpp_status",
             "title": "Get IL2CPP runtime status",
-            "description": "Probe IL2CPP without requiring thread attach. ready means basic exports only, not every feature. metadata_query_supported indicates an enumeration backend; metadata_query_ready indicates native enumeration or at least one verified legacy image. compatibility reports lazy managed-reflection cache verification, array/object layout validation, and precise errors. Status itself never invokes reflection or allocates target objects. Includes the separate stripped-runtime TypeDatabase diagnostics.",
+            "description": "Probe IL2CPP without requiring thread attach. ready means basic exports only, not every feature. metadata_query_supported indicates an enumeration backend; metadata_query_ready includes validated metadata fallback even when ready=false. If fallback.metadata_only=true (e.g. unity_v31_pairs), browse/search/dump declarations only; live objects, native addresses and field offsets are unavailable. Check fallback.error on failure. compatibility reports legacy enumeration and array/object layout validation. Status itself never invokes reflection or allocates target objects.",
             "inputSchema": EMPTY_SCHEMA,
             "annotations": {"readOnlyHint": True, "openWorldHint": False},
         },
@@ -789,7 +789,7 @@ TOOLS.extend(
         {
             "name": "memory_backend_status",
             "title": "Get memory backend status",
-            "description": "Report the selected data-memory backend: local KittyMemory or authenticated external root-companion driver. Driver status is lazy and includes reason/transport. Selection and device node are configured in WebUI and apply after target restart; other IL2CPP/hooks/code patches remain local.",
+            "description": "Report the fixed local KittyMemory status. Memory reads, writes, searches and freezes use KittyMemory only. Kernel-driver memory I/O and backend selection have been removed; legacy driver settings are ignored.",
             "inputSchema": EMPTY_SCHEMA,
             "annotations": {"readOnlyHint": True, "openWorldHint": False},
         },
@@ -2222,7 +2222,7 @@ class ToolDispatcher:
         return self._json_call(command)
 
     def _notify_mcp_call(self, name: str, arguments: dict[str, Any]) -> None:
-        if name in {"connection_info", "configure_connection", "process_list", "process_select", "process_current", "mcp_toast_set_enabled", "mcp_toast_show"}:
+        if name in {"connection_info", "configure_connection", "process_list", "process_select", "process_current", "mcp_toast_set_enabled", "mcp_toast_show", "mcp_toast_status"}:
             return
         message = json.dumps(
             {"tool": name, "arguments": arguments},

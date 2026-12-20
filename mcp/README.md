@@ -1,8 +1,8 @@
 # Zygisk IL2CPP MCP Bridge
 
-当前服务版本：**v2.9.3** · 作者：**洋葱落日 && DUM**
+当前服务版本：**v2.9.4** · 作者：**洋葱落日 && DUM**
 
-HTTP 服务名称保持 `zygisk-il2cpp-native`，Python 服务名称保持 `zygisk-il2cpp-mcp`，服务版本字段均为 `2.9.3`。原有客户端配置中的连接名称（例如 `zygisk-il2cpp`）只是本地别名，可以继续使用；工具名称、安装 ID 和数据目录保持兼容。
+HTTP 服务名称保持 `zygisk-il2cpp-native`，Python 服务名称保持 `zygisk-il2cpp-mcp`，服务版本字段均为 `2.9.4`。原有客户端配置中的连接名称（例如 `zygisk-il2cpp`）只是本地别名，可以继续使用；工具名称、安装 ID 和数据目录保持兼容。
 
 UE 接入提供 `unreal_*` 工具，HTTP 与 Python 共用；先发现并确认配置，再查询／检查／修改／Dump。`unreal_object_context` 查询归属、继承和直接子对象；`unreal_resolve_path` 只读加载对象／结构体／数组字段路径。`unreal_search` 可一轮查询多个类；`unreal_render` 支持刷新实例及相机自动获取，沿用现有渲染管理与样式工具。
 
@@ -104,7 +104,9 @@ Web「目标设置」→「启动设置」→「延迟启动（秒）」填 0–
 
 - `native_library_inject`／`native_library_status`：上传并加载 SO 到已连接目标，支持状态查询与显式 JNI 初始化。
 - `il2cpp_relation_find`：默认 `strategy=shortest`，可选有界 `all_paths`，保留字段偏移与实例导航。
-- `il2cpp_status`：返回旧版类枚举、数组布局及错误诊断，区分支持与已验证状态。
+- `il2cpp_status`：返回类枚举、数组布局及错误诊断。先看 `metadata_query_ready` 判断能否查询声明；`ready` 只表示基础运行时 API 可用。
+- 对于标准 API 缺失且能读取标准 v31 元数据的应用，`fallback.profile="unity_v31_pairs"`、`fallback.type_database_ready=true` 和 `fallback.metadata_only=true` 表示可查询程序集、类、方法、参数和字段，并可搜索和导出声明。此时 `registration_ready=false` 属正常现象。无法确认的类型保留为 `type_index:N`，地址 `0x0` 和字段偏移 `-1` 表示不可用，不能据此访问实例。若解析失败，请查看 `fallback.error`，不要手动替换文件版本号。
+- v31 解析会校验表边界、成员与泛型归属、可确认的继承关系及名称编码；损坏数据不会覆盖已确认的解析结果。支持 UTF-8 名称和超过 16 位的类型索引；仅通过元数据无法确认的父类或泛型实例类型保持未解析。标准 API 可用的目标仍优先使用原有路径。
 - `dobby_resolve_symbol`：仅查已加载模块的动态导出，不再扫描磁盘内部符号。
 - `logic_program_*`：自定义函数、有界循环、集合运算与显式开启的带参托管调用。
 - 原有资源、内存、断点、日志与项目工具继续保留；每项用法可通过 `debug_help` 查询。
@@ -368,13 +370,13 @@ render_inventory_status {"task_id":1}
 
 类型化调用支持 `bool`、`i8`、`u8`、`i16`、`u16`、`i32`、`u32`、`i64`、`u64`、`f32`、`f64`、`ptr32` 和 `ptr64`。指针类型需要按目标进程 ABI 选择；整数和指针写入值可使用 `0x...` 字符串。
 
-指针链从 `module load_bias + base_offset` 或 `base_address + base_offset` 开始。每个 `offsets` 元素执行“读取当前指针，再加该有符号 Offset”；结果返回全部中间步骤。基址扫描的 `workers=0` 自动选择至少 2 个、最多 32 个线程，也可显式指定。默认 KittyMemory 可并行读取，选择驱动时读取在 Root 通道中串行转发；字节匹配使用 KittyScanner。
+指针链从 `module load_bias + base_offset` 或 `base_address + base_offset` 开始。每个 `offsets` 元素执行“读取当前指针，再加该有符号 Offset”；结果返回全部中间步骤。基址扫描的 `workers=0` 自动选择至少 2 个、最多 32 个线程，也可显式指定。KittyMemory 可并行读取；字节匹配使用 KittyScanner。
 
-这些工具不依赖 IL2CPP 初始化，可用于普通 Native、Mono 或其他引擎进程。默认数据读写经 KittyMemory 的严格 `Normal` syscall 模式，也可通过 WebUI 选择外部驱动；只接受完整传输，不以不可读页的伪造数据参与搜索。扫描在有上限的本地快照上进行，保留 nibble 通配符、对齐和区域多选。
+这些工具不依赖 IL2CPP 初始化，可用于普通 Native、Mono 或其他引擎进程。数据读写固定使用 KittyMemory 的严格 `Normal` syscall 模式，只接受完整传输，不以不可读页的伪造数据参与搜索。扫描在有上限的本地快照上进行，保留 nibble 通配符、对齐和区域多选。
 
-### 外部 Root 内核驱动
+### 固定使用 KittyMemory
 
-WebUI 恢复驱动和设备节点设置，保存后重启目标。驱动由外部 Root companion 打开并仅对固定目标 PID 读写；不在注入进程直接打开。`memory_backend_status` 报告后端、transport、state、reason；`unprobed` 表示尚未读写验证，`drivers_enabled:true` 只表示允许选择驱动。KMA 库存在时按 ARM64 条件链接；其他 ABI 使用默认 KittyMemory。失败不静默切换后端。
+内核驱动读写方案已移除，Web 不再显示后端和设备节点设置。旧配置文件保留但不再读取或生效。`memory_backend_status` 仍保留兼容，返回 `backend:kittymemory`、`transport:local`、`configurable:false` 和 `drivers_enabled:false`。内存读写、搜索、筛选、批量修改和冻结均使用本地 KittyMemory；外部断点、寄存器和持久日志服务不受影响。
 
 代码补丁也使用 KittyMemory，临时开放所需页的写权限、写入、恢复权限并刷新指令缓存。Dobby 仍负责安装/解除 Hook 和自己的 trampoline 内部操作；`dobby_patch_code` 保留旧名称以兼容客户端，但不再调用 DobbyCodePatch。
 
@@ -505,10 +507,17 @@ Python 工具 `render_find_objects`／`render_track_class` 默认 `include_inact
 ## JNI Toast tools
 
 - `mcp_toast_status`：读取自动 Toast 开关，默认开启。
+- 状态中的 `target_fallback` 表示目标端支持独立通知；`automatic_attempts`／`automatic_queued` 是自动提示尝试／入队次数，`last_error` 给出最近一次提交失败原因。启动 TG 提示属于主动提示，不能据此判断自动提示开关是否开启。
+- `native_toast` 提供原生提示的执行情况：`automatic_show_calls` 是自动提示实际调用 Android `Toast.show()` 的次数，`automatic_system_shown` 是系统确认显示自动提示的次数，不包含启动 TG 提示。`pending` 是等待显示的消息数；`last_error` 包含异步显示失败原因。显示回执仅 Android 11 及以上支持，旧系统的 `callbacks_supported=false`，计数为零不表示没有显示。
 - `mcp_toast_set_enabled`：开启或关闭 MCP 调用内容 Toast。
 - `mcp_toast_show`：主动显示自定义 Toast，不受自动开关影响。
 
-自动 Toast 显示 MCP tool 名和 arguments；内容过长时由原生端截断，不影响实际调用。
+HTTP 和 Python 连接均使用 Android 原生 Toast，显示 MCP tool 名和 arguments；内容过长时截断。提示在 Android 主线程显示，不要求打开 ImGui 窗口。连续调用合并为最新提示，保留原有排队位置，并与前一条提示间隔至少约 2.2 秒；主动提示优先，不被自动消息覆盖。关闭自动提示会取消尚未显示的自动消息；主动提示不受自动开关影响。
+旧网关或原始 Socket 客户端未发送工具通知时，目标命令服务也会触发提示，显示实际命令及参数。身份检查、Toast 控制及结果轮询不弹提示。
+主动调用 MCP 的 `ping` 工具会触发提示；协议层心跳和后台进程探测不触发提示。
+
+返回的 `queued`／`toast_queued` 表示消息已提交主线程，旧字段 `shown`／`toast_shown` 保留同样含义，不保证系统实际显示。系统可能限制后台或频繁提示；Toast 失败不影响原本的 MCP 调用。完整调用内容仍可在日志页查看。
+排查自动提示时，可在应用前台调用一次 `ping`，等待约 3 秒后读取 `mcp_toast_status`，对比 `automatic_queued`、`native_toast.automatic_show_calls` 和 `native_toast.automatic_system_shown`，区分没有入队、主线程尚未执行和没有收到系统显示回执。
 
 ## Dobby tools
 
@@ -536,7 +545,11 @@ Python 工具 `render_find_objects`／`render_track_class` 默认 `include_inact
 - `python_logs`：分页读取当前会话日志与错误信息。
 - `python_stop_all`：立即停止全部脚本、清理 Python Hook 并终止宿主进程（同时接入 `debug_stop_all`）。
 
-`overlay_apply_tree` / `overlay_upsert_node` 亦新增 `persist: bool` 与 `action: {"python", "entry", "scope"}` 字段；脚本示例见 [extensions/python/examples/godmode_demo.py](../extensions/python/examples/godmode_demo.py)。
+运行、加载、重载和卸载请求串行处理，最多等待 16 个脚本请求；队列已满会明确返回忙碌，不执行该请求。状态和日志查询使用独立控制通道。临时代码通过 `_result = ...` 返回结果；标准输出和错误输出分别最多保留 65536 个字符，截断通过 `stdout_truncated` / `stderr_truncated` 标记。
+
+执行请求超时会停止整个对应 Python 宿主，取消其等待中的脚本并断开 Python Hook 连接；不会自动重放请求，也不会撤销已经写入目标的数据或其他已生效操作。超时包含排队时间；自动运行和事件／定时回调不是独立的可强杀任务，必要时使用 `python_stop_all`。未达到所需就绪阶段的自启条目会跳过，不强制加载。此服务运行受信任脚本，不是权限沙箱；队列和输出限制也不等于对任意 Python 代码提供 CPU／内存硬配额。
+
+`overlay_apply_tree` / `overlay_upsert_node` 亦新增 `persist: bool` 与 `action: {"python", "entry", "scope"}` 字段。
 
 ### `zmcp` Python SDK 语法速查与 AI 自省
 

@@ -25,7 +25,7 @@ AUTORUN_ENTRY = w.obj({
 }, ("name",))
 
 _ZMCP_SYNTAX_GUIDE = (
-    "Pre-bound `zmcp` SDK (also injected as top-level globals in `python_run`; assign `_result = ...` or let last expression return): "
+    "Pre-bound `zmcp` SDK (also injected as top-level globals in `python_run`; assign `_result = ...` to return a value): "
     "call `zmcp.help()` for full guide or `zmcp.help('il2cpp'|'mem'|'ui'|'hook'|'render'|'unreal'|'ClassRef'|'MethodRef'|'ObjectRef'|'WindowBuilder')` for exact signatures. "
     "Core syntax: "
     "1) IL2CPP: `zmcp.il2cpp.images()`, `zmcp.il2cpp.classes(img, filter='', namespace='')`, "
@@ -43,7 +43,7 @@ _ZMCP_SYNTAX_GUIDE = (
 
 TOOLS = [
     r.tool("python_status", "Report Python extension availability, supervisor state, host PID, loaded scripts, installed hooks, event drops and recent errors without spawning the host if idle. When writing Python code/scripts, use the `zmcp` SDK (`zmcp.help()` in `python_run` inspects any facade).", {}),
-    r.tool("python_run", "Execute a transient Python snippet in the on-demand CPython 3.14 host with bounded timeout (lazily starts host when enabled). " + _ZMCP_SYNTAX_GUIDE, {"code": {"type": "string", "minLength": 1, "maxLength": 262144}, "timeout_ms": w.integer(500, 60000)}, ("code",)),
+    r.tool("python_run", "Execute a snippet in the on-demand CPython 3.14 host. Run/load/reload/unload share a bounded serial queue; timeout includes queue wait (default 30000ms). Execution timeout stops the entire owning host and cancels queued scripts; applied target changes are not rolled back and commands are never replayed. stdout/stderr each retain at most 65536 characters with truncation flags. This is not a sandbox. " + _ZMCP_SYNTAX_GUIDE, {"code": {"type": "string", "minLength": 1, "maxLength": 262144}, "timeout_ms": w.integer(500, 60000)}, ("code",)),
     r.tool("python_script_save", "Save or overwrite a fixed-root Python script in package or global scope under /data/adb/zygisk_il2cpp_mcp/python. Scripts import `zmcp` and define an entrypoint (default `def main():` or top-level `@zmcp.on(...)` / `@zmcp.hook...` decorators). " + _ZMCP_SYNTAX_GUIDE, {"name": SCRIPT_NAME, "code": {"type": "string", "minLength": 1, "maxLength": 262144}, "scope": SCOPE}, ("name", "code")),
     r.tool("python_script_get", "Read the source of a saved fixed-root Python script.", {"name": SCRIPT_NAME, "scope": SCOPE}, ("name",)),
     r.tool("python_script_list", "List saved fixed-root Python scripts in global and/or current package scopes.", {"scope": LIST_SCOPE}, ()),
