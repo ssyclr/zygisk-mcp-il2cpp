@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "api_version": 1,
+  "id": "org.zmod.profile",
+  "name": "Profile · 模组名片",
+  "version": "1.0.0",
+  "sides": {"app": "app.so"},
+  "capabilities": ["mcp.tools"],
+  "scope": {"packages": ["*"]}
+}

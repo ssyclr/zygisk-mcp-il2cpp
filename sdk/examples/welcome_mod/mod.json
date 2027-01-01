@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "api_version": 1,
+  "id": "org.example.welcome",
+  "name": "Welcome",
+  "version": "1.0.0",
+  "host_version": ">=3.0.0 <4",
+  "sides": {"app": "app.so"},
+  "capabilities": ["overlay.imgui"],
+  "scope": {"packages": ["com.example.demo"]}
+}

@@ -1,0 +1,11 @@
+<style>
+body { margin:0; padding:22px; background:#142d33; color:#f2faf4; font:15px system-ui,sans-serif }
+header { display:flex; justify-content:space-between; color:#aaddd1 }
+strong { display:block; margin:8px 0 16px; font:600 50px ui-monospace,monospace }
+button { border:0; border-radius:8px; padding:10px 18px; font:inherit; background:#c0f4ca; color:#142d33 }
+p { color:#c1dbdb; margin-bottom:0; font-size:13px }
+</style>
+<header>当前计数<span>步长 <span data-slot="step">—</span></span></header>
+<strong data-slot="count">—</strong>
+<button data-action="refresh">读取 App 计数</button>
+<p data-slot="state">正在加载页面脚本…</p>

@@ -1,0 +1,25 @@
+<style>
+*{box-sizing:border-box}body{background:#112e31;color:#ecf8f0;font-family:system-ui,sans-serif}
+main{position:relative;padding:24px;overflow:hidden;min-height:350px}
+header,footer{display:flex;justify-content:space-between;align-items:center}
+header{font-size:11px;letter-spacing:.15em;font-weight:700;color:#aff2ca}
+header span{border:1px solid #75ac98;padding:5px 10px;border-radius:40px}
+h1{font:500 clamp(32px,8vw,64px)/1.1 system-ui;letter-spacing:-.05em;margin:28px 0 10px;max-width:78%;position:relative}
+p{font-size:13px;color:#b1cdc7;position:relative;margin:0 0 24px}
+figure{position:absolute;top:81px;right:-12px;margin:0;transform:rotate(-22deg);display:flex;gap:6px;opacity:.62}
+i{height:110px;width:10px;border-radius:20px;background:#85e8af}i:nth-child(2){margin-top:-12px}i:nth-child(3){margin-top:14px}i:nth-child(4){margin-top:32px}i:nth-child(5){margin-top:8px}
+input{position:absolute;opacity:0}label{display:inline-block;cursor:pointer;padding:9px 14px;color:#bdd8d2;border-radius:24px;font-size:13px}
+input:checked+label{background:#b4f3c8;color:#143436}input:focus-visible+label{outline:2px solid white}
+article{display:none;font-size:14px;line-height:1.7;border-top:1px solid #41605f;padding-top:14px;margin-top:15px}
+#panel:checked~.panel,#scripts:checked~.scripts{display:block}
+</style>
+<main>
+<header>ZMOD / STUDIO <span>01 &nbsp; 工作台</span></header>
+<figure><i></i><i></i><i></i><i></i><i></i></figure>
+<h1 data-bind="title">Studio</h1>
+<p>下方修改名称，实时预览此页。</p>
+<input type="radio" id="panel" name="tab" checked><label for="panel">悬浮窗</label>
+<input type="radio" id="scripts" name="tab"><label for="scripts">脚本计数</label>
+<article class="panel">开启 Frame meter，拖动滑块切换目标帧率。左上角的绿色条显示当前帧率与目标值的比值。</article>
+<article class="scripts">窗口分别统计 Python 和 Lua 请求。按 Reset counters 可将两项计数清零。统计不保存脚本内容。</article>
+</main>

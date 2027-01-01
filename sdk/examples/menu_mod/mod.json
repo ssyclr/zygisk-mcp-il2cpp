@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "api_version": 1,
+  "id": "org.example.menu",
+  "name": "Menu · 工具页计数器",
+  "version": "1.0.0",
+  "host_version": ">=3.0.0 <4",
+  "scope": {"packages": ["*"]},
+  "sides": {"app": "app.so"},
+  "capabilities": ["overlay.menu"]
+}

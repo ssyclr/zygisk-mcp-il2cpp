@@ -34,9 +34,9 @@ STYLE_FIELDS = {
 
 }
 UI_FIELDS = {
-    "language": enum("zh", "en"), "theme": enum("classic", "dark", "light"),
+    "language": enum("zh", "en"), "theme": enum("classic", "dark", "light", "glasense_dark", "glasense_light"),
     "visible": {"type": "boolean"}, "collapsed": {"type": "boolean"},
-    "scale": number(.5, 2), "alpha": number(.2, 1),
+    "scale": number(.5, 2), "alpha": number(.2, 1), "glass_strength": number(0, 2),
     "page_rows": {"type": "integer", "minimum": 1, "maximum": 100000},
     **{key: {"type": "boolean"} for key in ("mcp_log", "trace_log", "breakpoint_log", "browser_split")},
 }
@@ -99,9 +99,9 @@ PRIMITIVE = descriptor({
 
 TOOLS = [
     tool("overlay_status", "Read shared ImGui UI state. Drawing uses the Java SurfaceView. Newer targets report renderer.touch_events, captured_touch_events, rendered_frames and last_frame_age_ms: compare two samples to distinguish missing input from a stalled renderer. input_route identifies window_callback or java_input_windows (NativeActivity); input_windows and input_error diagnose the independent Java touch windows. These counters contain no touch coordinates or input text.", readonly=True),
-    tool("overlay_set", "Set language zh/en, theme classic/dark/light, visible/collapsed boolean, scale .5..2, alpha .2..1, page_rows 1..100000 (large memory pages load visible rows on demand; other remote views use bounded batches), browser_split for side-by-side class browsing, or mcp_log/trace_log/breakpoint_log booleans for transparent on-screen logs. Settings auto-save/load privately. Does not hide world-space object rendering or override the WebUI startup injection switch.", setting_properties(UI_FIELDS), ("key", "value")),
+    tool("overlay_set", "Set language zh/en, theme classic/dark/light/glasense_dark/glasense_light, visible/collapsed boolean, scale .5..2, alpha .2..1, glass_strength 0..2, page_rows 1..100000 (large memory pages load visible rows on demand; other remote views use bounded batches), browser_split for side-by-side class browsing, or mcp_log/trace_log/breakpoint_log booleans for transparent on-screen logs. Settings auto-save/load privately. Does not hide world-space object rendering or override the WebUI startup injection switch.", setting_properties(UI_FIELDS), ("key", "value")),
     tool("overlay_set_window", "Move/resize native ImGui window in SurfaceView pixels; negative/off-screen positions are allowed without forced display clamping. Native titlebar collapse and resize remain usable.", {"x": number(-32768, 32768), "y": number(-32768, 32768), "width": number(200, 32768), "height": number(200, 32768)}, ("x", "y", "width", "height")),
-    tool("overlay_reset", "Restore visible Chinese ImGui Classic purple-theme defaults; does not delete render objects."),
+    tool("overlay_reset", "Restore visible Chinese ImGui Light-theme defaults; does not delete render objects."),
     tool("render_status", "Read styles, camera freshness, optional bones capabilities, queued discovery progress and errors. Missing Unity support never disables manual geometry or ImGui.", readonly=True),
     tool("render_set_style", "Set global render appearance: lines/names/distance/count/bones, box none/2d/corner/3d, line_origin top/center/bottom, color RRGGBBAA, thickness .5..10, text_size 10..64, max_distance 1..1e7. Objects update every game frame; legacy sample_hz is ignored. Occlusion sampling has been removed.", setting_properties(STYLE_FIELDS), ("key", "value")),
     tool("render_list_objects", "Page registered render-only objects, dimensions, sampled positions/age and bone segments. Default offset=0/limit=256; returns total/returned/has_more. No fixed object capacity; the limit is per response only. Does not enumerate all game objects; use render_find_objects first.", {"offset":{"type":"integer","minimum":0,"maximum":2147483647},"limit":{"type":"integer","minimum":1,"maximum":256}}, readonly=True),

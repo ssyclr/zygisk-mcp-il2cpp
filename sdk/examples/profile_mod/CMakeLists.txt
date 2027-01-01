@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.18.1)
+project(profile_mod LANGUAGES CXX)
+include("${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/ZModSDK.cmake")
+zmod_add_app_library(profile_app src/app_mod.cpp)
+zmod_add_app_package(profile_app)

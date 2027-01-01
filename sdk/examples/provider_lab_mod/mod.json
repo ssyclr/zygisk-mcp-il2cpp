@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "api_version": 1,
+  "id": "org.zmod.providerlab",
+  "name": "Provider Lab · 接口自测",
+  "version": "1.0.0",
+  "host_version": ">=2.10.0 <4",
+  "sides": {"app": "app.so"},
+  "capabilities": [
+    "metadata.override", "runtime_layout.override", "type.override",
+    "serialization.override", "filesystem.wrap", "storage.wrap",
+    "renderer.override", "language.override", "task.override",
+    "task.schedule", "input.override", "overlay.imgui", "api.export", "webui.api"
+  ],
+  "scope": {"packages": ["*"]}
+}

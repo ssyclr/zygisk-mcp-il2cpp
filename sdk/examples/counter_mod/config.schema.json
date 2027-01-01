@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "title": "计数器设置",
+  "properties": {
+    "step": {"type": "integer", "title": "每次增加", "minimum": 1, "maximum": 10, "default": 1}
+  },
+  "required": ["step"]
+}

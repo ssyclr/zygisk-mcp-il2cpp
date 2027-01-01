@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "api_version": 1,
+  "id": "org.example.counter",
+  "name": "Counter · 计数器",
+  "version": "1.0.0",
+  "host_version": ">=3.0.0 <4",
+  "scope": {"packages": ["com.example.demo"]},
+  "sides": {"app": "app.so"},
+  "capabilities": ["overlay.imgui", "api.export", "webui.api", "webui.pages", "webui.worker"],
+  "webui": {
+    "pages": [{
+      "id": "counter",
+      "title": "计数器",
+      "height": 290,
+      "settings": true,
+      "file": "webui/counter.html",
+      "worker": "webui/counter.js",
+      "calls": ["counter@1/status"]
+    }]
+  }
+}

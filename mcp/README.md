@@ -1,8 +1,8 @@
 # Zygisk IL2CPP MCP Bridge
 
-当前服务版本：**v2.9.4** · 作者：**洋葱落日 && DUM**
+当前服务版本：**v3.0.0** · 作者：**洋葱落日 && DUM** · [更新说明](../changelog.md)
 
-HTTP 服务名称保持 `zygisk-il2cpp-native`，Python 服务名称保持 `zygisk-il2cpp-mcp`，服务版本字段均为 `2.9.4`。原有客户端配置中的连接名称（例如 `zygisk-il2cpp`）只是本地别名，可以继续使用；工具名称、安装 ID 和数据目录保持兼容。
+HTTP 服务名称保持 `zygisk-il2cpp-native`，Python 服务名称保持 `zygisk-il2cpp-mcp`，服务版本字段均为 `3.0.0`。原有客户端配置中的连接名称（例如 `zygisk-il2cpp`）只是本地别名，可以继续使用；工具名称、安装 ID 和数据目录保持兼容。
 
 UE 接入提供 `unreal_*` 工具，HTTP 与 Python 共用；先发现并确认配置，再查询／检查／修改／Dump。`unreal_object_context` 查询归属、继承和直接子对象；`unreal_resolve_path` 只读加载对象／结构体／数组字段路径。`unreal_search` 可一轮查询多个类；`unreal_render` 支持刷新实例及相机自动获取，沿用现有渲染管理与样式工具。
 
@@ -293,13 +293,15 @@ files/zygisk_il2cpp_mcp/il2cpp_dump_<随机后缀>.cs
 
 `ordered` 模式中，首个选择器带 `field` 时会约束第一条边，例如 `World.player`；后续选择器带字段时表示精确终点，例如 `Player.health`，标量字段也可以作为终点。因此可表达并验证 `World.player(+0x18) → Player.health(+0x704)`，实际偏移来自当前运行时元数据。返回节点中的类、字段、`storage_address`、引用对象、标量和渲染资格，可分别交给已有类型窗口、`workspace_navigate`、内存编辑/冻结与渲染工具处理；解析工具本身不写内存、不调用 getter、构造器或任意方法。
 
-## Java 层对象渲染与 ImGui 控制
+## Java 层对象渲染与悬浮工作台
+
+v3.0.0 的 `overlay_set` 支持五种主题。`theme` 可选 `classic`、`dark`、`light`、`glasense_dark` 和 `glasense_light`。例如先传入 `{"key":"theme","value":"glasense_light"}`，再传入 `{"key":"glass_strength","value":1.5}` 调整玻璃强度。强度范围为 0 到 2，窗口透明度仍由 `alpha` 控制。`overlay_reset` 恢复中文、浅色主题和可见状态，保留渲染对象。
 
 原有 38 个渲染/UI 工具继续保留，新增 33 个工作台与高级 UI 工具，共 71 个；接入默认开启的原有功能组，Lua 程序还依赖 `lua`。浏览器管理接口仍不暴露给 Agent。
 
 新增 `overlay_upsert_window/upsert_node/apply_tree` 支持独立父窗口、子窗口、控件树、表格/分页及绑定；`overlay_program_*` 管理可编程 UI。`render_*_rule(s)` 管理字段规则、血条和自动包围盒。工作台新增帧队列检查器/精确调用、符号书签和目标端剪贴板/文件导出。完整参数以 `debug_help` 为准。
 
-- UI：`overlay_status`、`overlay_set`、`overlay_set_window`、`overlay_reset`，管理中英语言、Classic/Dark/Light 主题、可见性、原生折叠、位置尺寸、缩放和透明度。
+- UI：`overlay_status`、`overlay_set`、`overlay_set_window`、`overlay_reset`，管理语言、主题、玻璃强度、可见性、折叠、位置尺寸、缩放和透明度。
 - 对象：`render_status`、`render_list_objects`、`render_add_object`、`render_update_object`、`render_remove_object`、`render_clear_objects`、`render_set_object_position`、`render_set_object_bones`。
 - 样式/相机：`render_set_style`、`render_set_camera`、`render_list_cameras`、`render_set_camera_matrix`、`render_project`。
 - Unity 采样：`render_bind_update`、`render_unbind_update`、`render_binding_status`、`render_find_objects`。

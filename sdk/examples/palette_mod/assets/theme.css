@@ -1,0 +1,4 @@
+body{background:#faf5eb;color:#241d18}main{padding:24px}small{font-weight:700;letter-spacing:.2em}
+section{display:flex;gap:8px;margin:24px 0}button{color:white;padding:20px 0;flex:1;border:none;border-radius:10px;font-size:14px}
+button:focus{outline:2px solid black;outline-offset:3px}strong{font:600 21px system-ui}
+p{color:#735f4e;font-size:13px}

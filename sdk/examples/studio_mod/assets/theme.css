@@ -1,0 +1,5 @@
+*{box-sizing:border-box}body{margin:0;background:#112e31;color:#ecf8f0;font-family:system-ui,sans-serif}
+main{padding:22px;min-height:300px}header{font-size:11px;letter-spacing:.15em;font-weight:700;color:#aff2ca}
+section{display:flex;gap:14px;margin:26px 0 18px}article{flex:1;padding:12px;background:#1a4241;border-top:2px solid #a4edbe}
+strong{display:block;font:500 32px/1.4 monospace}small{color:#aed3c6}button{background:#b4f3c8;color:#143436;border:0;padding:10px 18px;border-radius:24px;font-weight:700}
+p{font-size:13px;color:#b1cdc7}

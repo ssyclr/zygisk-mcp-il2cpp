@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "title": "Public profile",
+  "x-i18n": {"zh": {"title": "公开名片"}},
+  "required": ["display_name", "theme", "show_badge", "size"],
+  "properties": {
+    "display_name": {
+      "type": "string", "title": "Display name", "group": "Profile",
+      "default": "ZMod", "minLength": 1, "maxLength": 40,
+      "description": "All fields are public through the sample service.",
+      "x-i18n": {"zh": {"group":"名片", "title":"显示名称", "description":"示例服务会公开全部配置，请勿填写隐私信息。"}}
+    },
+    "show_badge": {
+      "type": "boolean", "title": "Show badge", "default": true, "group": "Profile",
+      "x-i18n": {"zh": {"group":"名片", "title":"显示徽章"}}
+    },
+    "theme": {
+      "type": "string", "title": "Theme", "group": "Appearance",
+      "enum": ["ocean", "forest", "sunset"], "default":"ocean",
+      "x-i18n": {"zh": {"group":"外观", "title":"主题"}}
+    },
+    "size": {
+      "type": "integer", "title": "Text size", "group": "Appearance",
+      "minimum": 10, "maximum": 30, "default": 16,
+      "x-i18n": {"zh": {"group":"外观", "title":"字号"}}
+    }
+  }
+}

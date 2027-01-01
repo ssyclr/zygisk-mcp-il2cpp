@@ -1,6 +1,6 @@
 {
-  "version": "v2.9.4",
-  "versionCode": 294,
-  "zipUrl": "https://github.com/ssyclr/zygisk-mcp-il2cpp/releases/download/v2.9.4/zygisk-il2cpp-mcp-v2.9.4-release.zip",
+  "version": "v3.0.0",
+  "versionCode": 300,
+  "zipUrl": "https://github.com/ssyclr/zygisk-mcp-il2cpp/releases/download/v3.0.0/zygisk-il2cpp-mcp-v3.0.0-release.zip",
   "changelog": "https://raw.githubusercontent.com/ssyclr/zygisk-mcp-il2cpp/main/changelog.md"
 }

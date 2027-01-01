@@ -83,6 +83,8 @@ class RenderToolsTests(unittest.TestCase):
             ("overlay_set", {"key": "scale", "value": True}),
             ("overlay_set", {"key": "visible", "value": "true"}),
             ("overlay_set", {"key": "alpha", "value": float("nan")}),
+            ("overlay_set", {"key": "glass_strength", "value": -0.1}),
+            ("overlay_set", {"key": "glass_strength", "value": 2.5}),
             ("render_set_style", {"key": "color", "value": "FF00FF"}),
             ("render_set_style", {"key": "sample_hz", "value": 60}),
             ("render_set_style", {"key": "layer_mask", "value": 1.5}),

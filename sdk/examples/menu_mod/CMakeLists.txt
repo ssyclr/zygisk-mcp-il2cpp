@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.18.1)
+project(menu_mod LANGUAGES CXX)
+set(ZMOD_SDK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../.." CACHE PATH "ZMod App SDK directory")
+include("${ZMOD_SDK_DIR}/cmake/ZModSDK.cmake")
+zmod_add_app_library(menu_app src/app_mod.cpp)
+zmod_add_app_package(menu_app)

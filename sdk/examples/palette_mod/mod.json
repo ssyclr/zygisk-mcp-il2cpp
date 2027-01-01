@@ -1,0 +1,8 @@
+{
+  "schema_version":1, "api_version":1, "id":"org.zmod.palette",
+  "name":"Palette · 色卡", "version":"1.0.0", "isolation":"worker",
+  "capabilities":["webui.pages","webui.worker","resources"],
+  "resources":{"palette.names":"assets/names.json","palette.theme":"assets/theme.css"},
+  "webui":{"pages":[{"id":"palette","file":"webui/index.html","height":280,"title":"色卡",
+    "worker":"webui/index.js","resources":["palette.names","palette.theme"]}]}
+}

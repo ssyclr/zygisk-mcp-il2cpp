@@ -1,0 +1,4 @@
+{"type":"object","title":"窗口设置","properties":{
+  "title":{"type":"string","title":"工作台名称","default":"Studio","minLength":1,"maxLength":36},
+  "show_meter":{"type":"boolean","title":"绘制帧率条","default":true}
+},"required":["title","show_meter"]}

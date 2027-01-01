@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "api_version": 1,
+  "id": "org.zmod.studio",
+  "name": "Studio · 模组工作台",
+  "version": "1.1.0",
+  "host_version": ">=2.10.0 <4",
+  "optional_depends": {"org.zmod.palette": "^1.0.0"},
+  "sides": {"app": "app.so"},
+  "capabilities": ["webui.pages", "overlay.imgui", "python.wrap", "lua.wrap",
+                   "api.export", "webui.api", "registry.write", "webui.worker", "resources"],
+  "resources": {"studio.theme": "assets/theme.css"},
+  "webui": {
+    "pages": [
+      {"id": "dashboard", "title": "Studio 工作台", "file": "webui/dashboard.html", "height": 350, "settings": true},
+      {"id": "live", "title": "实时计数", "file": "webui/live.html", "height": 300,
+       "worker": "webui/live.js", "calls": ["studio@1/counts"], "resources": ["studio.theme"]},
+      {"id": "guide", "title": "联调清单", "file": "webui/guide.html", "height": 380}
+    ]
+  },
+  "scope": {"packages": ["*"]}
+}
